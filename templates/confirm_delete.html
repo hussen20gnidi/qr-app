@@ -1,0 +1,15 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Smazat účet | QR Evidence{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Smazat účet</h1>
+    <p>Odstraněním účtu dojde ke smazání všech QR kódů a vašich uživatelských dat. Tento krok nelze vrátit zpět.</p>
+    <form method="post" class="form-actions">
+        {{ csrf_token() }}
+        <button class="button button-secondary" type="submit">Ano, smazat účet</button>
+        <a class="button" href="{{ url_for('dashboard') }}">Zpět na dashboard</a>
+    </form>
+</section>
+{% endblock %}

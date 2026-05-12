@@ -1,0 +1,11 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Chyba | QR Evidence{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>{{ title or 'Chyba' }}</h1>
+    <p>{{ message or 'Nastala neočekávaná chyba.' }}</p>
+    <a class="button" href="{{ url_for('index') }}">Vrátit se domů</a>
+</section>
+{% endblock %}

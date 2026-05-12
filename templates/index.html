@@ -1,0 +1,21 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+
+<h1>QR Generator</h1>
+
+<p>Aplikace pro vytváření a správu QR kódů.</p>
+
+{% if not session.get("user_id") %}
+
+<a href="/login">
+    <button>Přihlášení</button>
+</a>
+
+<a href="/register">
+    <button>Registrace</button>
+</a>
+
+{% endif %}
+
+{% endblock %}

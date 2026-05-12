@@ -1,0 +1,4 @@
+Application code is ready, but no deployment link was generated from this editing environment.
+To run locally:
+1) Create a virtual environment and install requirements.
+2) Start the app with python app.py.

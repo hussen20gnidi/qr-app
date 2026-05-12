@@ -1,0 +1,45 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Moje QR kódy</h1>
+
+<a href="/create">
+    <button>Vytvořit QR</button>
+</a>
+
+<a href="/delete_account"
+onclick="return confirm('Opravdu chcete smazat účet?')">
+
+    <button>Smazat účet</button>
+
+</a>
+
+{% if not qrs %}
+
+<p>Zatím nemáte žádné QR kódy.</p>
+
+{% endif %}
+
+{% for qr in qrs %}
+
+<div class="qr-box">
+
+    <h3>{{ qr.name }}</h3>
+
+    <img src="{{ url_for('static', filename='qrcodes/' + qr.file) }}">
+
+    <p>{{ qr.data }}</p>
+
+    <a href="/delete_qr/{{ qr.id }}"
+    onclick="return confirm('Opravdu chcete smazat QR kód?')">
+
+        <button>Smazat QR</button>
+
+    </a>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}
